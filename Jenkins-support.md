@@ -1,5 +1,5 @@
 #Jenkins integration
-We currently run Jenkins with different configurations to regularly check our code. Here is a short manual to set up your own Jenkins tests. The difficulty I experienced was the huge amount of different configurations that are possible to be checked (e.g. the options for turning on/off MKL, debug, serialization, arpack, compiler,.., ) which, be testing all possible combinations would end up in too many tests. 
+We currently run Jenkins with different configurations to regularly check our code. Here is a short manual to set up your own Jenkins tests. The difficulty I experienced was the huge amount of different configurations that are possible to be checked (e.g. the options for turning on/off MKL, debug, serialization, arpack, compiler,.., ). Testing all possible combinations would end up in too many tests. 
 In Jenkins, there is the "Matrix Configuration Parameter Plugin", but there the selection of specific versions to be tested was not convenient. I came up with two different options, one using the flow plugin, another one using the pipeline. Both approaches are based on creating a different parameterized project (called here NuToSingle), which is then called from the parent.
 
 ##NuToSingle
