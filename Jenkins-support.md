@@ -1,0 +1,55 @@
+#Jenkins integration
+We currently run Jenkins with different configurations to regularly check our code. Here is a short manual to set up your own Jenkins tests. The difficulty I experienced was the huge amount of different configurations that are possible to be checked (e.g. the options for turning on/off MKL, debug, serialization, arpack, compiler,.., ) which, be testing all possible combinations would end up in too many tests. 
+In Jenkins, there is the "Matrix Configuration Parameter Plugin", but there the selection of specific versions to be tested was not convenient. I came up with two different options, one using the flow plugin, another one using the pipeline. Both approaches are based on creating a different parameterized project (called here NuToSingle), which is then called from the parent.
+
+##NuToSingle
+Create a new freestyle project with the following information.
+This project is parameterized. The parameters (bool) are
++ DEBUG
++ GEOMETRYCONCRETE
++ MECHANICS
++ METAMODEL
++ MKL
++ MPI
++ MUMPS 
++ OPENMP
++ OPTIMIZE
++ PARDISO
++ SERIALIZATION
++ VISUALIZE
+
+another parameter is the test number (string) 
++ buildDirectory
+
+For the source code repository add the git repo. Additional checkout behavior 
++ checkout to a subdirectory : 
+     ```src/$buildDirectory```
+    
+no build triggers or build environment specifics 
+
+Build with cmake
++ CMake installation ```InSearchPath```
++ Script Generator ```Eclipse CDT4 - Unix Makefiles```	
++ Script Generator ```src/$buildDirectory```	(this is the string we've given as a parameter)
++ Script Generator ```build/$buildDirectory```	(this is the string we've given as a parameter)
++ Advanced: other cmake arguments
+
+```
+-DCMAKE_ECLIPSE_VERSION=3.8
+-DPYTHON_INCLUDE_DIR=/usr/include/python2.7
+-DPYTHON_LIBRARY=/usr/lib/python2.7/config-x86_64-linux-gnu/libpython2.7.so
+-DBUILD_SHARED_LIBS:BOOL=true
+-DENABLE_DEBUG:BOOL=$DEBUG
+-DENABLE_GEOMETRYCONCRETE:BOOL=$GEOMETRYCONCRETE
+-DENABLE_MECHANICS:BOOL=$MECHANICS
+-DENABLE_METAMODEL:BOOL=$METAMODEL
+-DENABLE_MKL:BOOL=$MKL
+-DENABLE_MPI:BOOL=$MPI
+-DENABLE_MUMPS:BOOL=$MUMPS
+-DENABLE_OPENMP:BOOL=$OPENMP
+-DENABLE_OPTIMIZE:BOOL=$OPTIMIZE
+-DENABLE_PARDISO:BOOL=$PARDISO
+-DENABLE_STATIC_EXTERNALS:BOOL=FALSE
+-DENABLE_SERIALIZATION:BOOL=$SERIALIZATION
+-DENABLE_VISUALIZE:BOOL=$VISUALIZE
+```
