@@ -62,5 +62,49 @@ make test ARGS="-V"
 #  -DENABLE_MUMPS:BOOL=$MUMPS -DENABLE_OPENMP:BOOL=$OPENMP -DENABLE_OPTIMIZE:BOOL=$OPTIMIZE -DENABLE_PARDISO:BOOL=$PARDISO \
 #  -DENABLE_STATIC_EXTERNALS:BOOL=$STATIC_EXTERNALS -DENABLE_SERIALIZATION:BOOL=$SERIALIZATION -DENABLE_VISUALIZE:BOOL=$VISUALIZE" 
 ```
+##NuToFlowAll
+Create a new Build Flow project with the following information.
+Source code management Git : git://git.code.sf.net/p/nuto/codegit (or soon github)
 
-Post-build Actions
+Build triggers : 
+* Build periodically
+`H 22 * * *`   (random minute, every day at 10pm)
+* Poll SCM
+`H * * * *`    (check SCM every hour for changes)
+
+Flow
+* Tick Flow run needs a workspace
+* Read DSL from file : `jenkins/Flow.txt`
+* Alternatively, you could directly specify the flow information
+```
+parallel (
+ {
+   build( "NuToSingle", buildDirectory: "1",
+                        ARPACK :"true"          , BUILD_SHARED_LIBS: "true", 
+                        DEBUG: "true"           , GEOMETRYCONCRETE: "false", 
+                        MECHANICS: "true"       , METAMODEL:"false"        , 
+                        MKL: "false"            , MPI: "false"             , 
+                        MUMPS: "true", 
+                        OPENMP: "false"         , OPTIMIZE:"false"         , 
+                        PARDISO:"false"         , SERIALIZATION: "false"   ,
+                        STATIC_EXTERNALS :"false", VISUALIZE:"false")
+ },
+ { 
+   build( "NuToSingle", buildDirectory: "2",
+                        ARPACK :"true"          , BUILD_SHARED_LIBS: "true" , 
+                        DEBUG: "false"          , GEOMETRYCONCRETE: "true"  , 
+                        MECHANICS: "true"       , METAMODEL:"true"          , 
+                        MKL: "false"            , MPI: "false"              , 
+                        MUMPS: "true", 
+                        OPENMP: "true"          , OPTIMIZE:"true"           , 
+                        PARDISO:"false"         , SERIALIZATION: "false"    , 
+                        STATIC_EXTERNALS :"false", VISUALIZE:"true")
+ }
+)
+```
+
+
+
+
+
+
