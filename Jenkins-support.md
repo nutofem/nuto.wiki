@@ -75,7 +75,7 @@ Build triggers :
 
 Flow
 * Tick Flow run needs a workspace
-* Read DSL from file : `jenkins/Flow.txt`
+* Read DSL from file : `jenkins/Flow.txt` (This file is uploaded to in the git repo, so additional tests that are to be performed on a regular basis could be added here)
 * Alternatively, you could directly specify the flow information
 ```
 parallel (
