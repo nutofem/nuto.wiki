@@ -51,6 +51,7 @@ Build with cmake
 -DENABLE_SERIALIZATION:BOOL=$SERIALIZATION
 -DENABLE_VISUALIZE:BOOL=$VISUALIZE
 ```
+Note that on the Jenkins server the options shared libs = true and static externals = false are set.
 
 Execute Shell
 ```make
