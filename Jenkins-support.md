@@ -22,8 +22,7 @@ another parameter is the test number (string)
 + buildDirectory
 
 For the source code repository add the git repo. Additional checkout behavior 
-+ checkout to a subdirectory : 
-     ```src/$buildDirectory```
++ checkout to a subdirectory ```src/$buildDirectory```
     
 no build triggers or build environment specifics 
 
