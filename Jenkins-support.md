@@ -33,7 +33,6 @@ Build with cmake
 + Script Generator ```src/$buildDirectory```	(this is the string we've given as a parameter)
 + Script Generator ```build/$buildDirectory```	(this is the string we've given as a parameter)
 + Advanced: other cmake arguments
-
 ```
 -DCMAKE_ECLIPSE_VERSION=3.8
 -DPYTHON_INCLUDE_DIR=/usr/include/python2.7
