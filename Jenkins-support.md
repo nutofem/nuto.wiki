@@ -103,8 +103,26 @@ parallel (
 )
 ```
 
+Add post-build action to send email on failed builds. 
 
-
-
+##Pipeline
+This option is currently not used, but is an alternative. Create a pipeline project (ensure to have the pipeline plugin installed). The other steps are very similar to the flow setup. An example pipeline script is given here.
+```
+node {
+   stage 'checkout'
+   checkout([$class: 'GitSCM', branches: [[name: '*/master']], doGenerateSubmoduleConfigurations: false, extensions: [], submoduleCfg: [], userRemoteConfigs: [[url: 'git://git.code.sf.net/p/nuto/codegit']]])
+   stage 'test 1'
+   try {
+      build job: 'NuToSingle', parameters: [[$class: 'StringParameterValue', name: 'buildDirectory', value: '1'], [$class: 'BooleanParameterValue', name: 'DEBUG', value: true], [$class: 'BooleanParameterValue', name: 'GEOMETRYCONCRETE', value: true] , [$class: 'BooleanParameterValue', name: 'MECHANICS', value: true], [$class: 'BooleanParameterValue', name: 'METAMODEL', value: true], [$class: 'BooleanParameterValue', name: 'MKL', value: false], [$class: 'BooleanParameterValue', name: 'MPI', value: false], [$class: 'BooleanParameterValue', name: 'MUMPS', value: true], [$class: 'BooleanParameterValue', name: 'OPENMP', value: false], [$class: 'BooleanParameterValue', name: 'OPTIMIZE', value: true], [$class: 'BooleanParameterValue', name: 'PARDISO', value: false], [$class: 'BooleanParameterValue', name: 'SERIALIZATION', value: false], [$class: 'BooleanParameterValue', name: 'VISUALIZE', value: true]]
+   } 
+   catch(err) {
+      throw(err)
+   }
+   stage 'test 2'
+   build job: 'NuToSingle', parameters: [[$class: 'StringParameterValue', name: 'buildDirectory', value: '2'], [$class: 'BooleanParameterValue', name: 'DEBUG', value: true], [$class: 'BooleanParameterValue', name: 'GEOMETRYCONCRETE', value: false], [$class: 'BooleanParameterValue', name: 'MECHANICS', value: true], [$class: 'BooleanParameterValue', name: 'METAMODEL', value: false], [$class: 'BooleanParameterValue', name: 'MKL', value: false], [$class: 'BooleanParameterValue', name: 'MPI', value: false], [$class: 'BooleanParameterValue', name: 'MUMPS', value: true], [$class: 'BooleanParameterValue', name: 'OPENMP', value: true], [$class: 'BooleanParameterValue', name: 'OPTIMIZE', value: false], [$class: 'BooleanParameterValue', name: 'PARDISO', value: false], [$class: 'BooleanParameterValue', name: 'SERIALIZATION', value: false], [$class: 'BooleanParameterValue', name: 'VISUALIZE', value: false]]
+   stage 'test 3'
+   build job: 'NuToSingle', parameters: [[$class: 'StringParameterValue', name: 'buildDirectory', value: '3'], [$class: 'BooleanParameterValue', name: 'DEBUG', value: false], [$class: 'BooleanParameterValue', name: 'SERIALIZATION', value: false]]
+}
+```
 
 
