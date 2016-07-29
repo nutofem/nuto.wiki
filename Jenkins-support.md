@@ -124,5 +124,5 @@ node {
    build job: 'NuToSingle', parameters: [[$class: 'StringParameterValue', name: 'buildDirectory', value: '3'], [$class: 'BooleanParameterValue', name: 'DEBUG', value: false], [$class: 'BooleanParameterValue', name: 'SERIALIZATION', value: false]]
 }
 ```
-
+The try catch block should be used in all tests (exemplarily only shown for the first one). Otherwise, the following pipeline jobs are only executed in case all previous jobs succeed. Instead of throwing in the catch block, an error flag can be set and only after the final jobs this error flag is evaluated (and then throws).
 
